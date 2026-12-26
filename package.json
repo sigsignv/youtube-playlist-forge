@@ -15,13 +15,12 @@
     "postinstall": "wxt prepare"
   },
   "dependencies": {
-    "solid-js": "^1.9.11"
+    "solid-js": "^1.9.21"
   },
   "devDependencies": {
     "@wxt-dev/module-solid": "^1.1.4",
-    "typescript": "^5.9.3",
-    "vite": "^8.1.5",
-    "web-ext": "^10.5.0",
-    "wxt": "^0.21.3"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wxt": "^0.21.5"
   }
 }
