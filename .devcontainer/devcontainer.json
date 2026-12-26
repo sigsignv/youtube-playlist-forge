@@ -17,9 +17,7 @@
 	// Configure tool-specific properties.
 	"customizations": {
 		"vscode": {
-			"extensions": [
-				"EditorConfig.EditorConfig"
-			]
+			"extensions": ["EditorConfig.EditorConfig"]
 		}
 	}
 

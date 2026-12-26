@@ -1,6 +1,6 @@
 export default defineContentScript({
-  matches: ['https://example.com/*'],
+  matches: ["https://example.com/*"],
   main() {
-    console.log('Hello content.');
+    console.log("Hello content.");
   },
 });
