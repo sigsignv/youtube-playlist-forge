@@ -14,7 +14,7 @@ type Unsubscribe = () => void;
 
 type Cleanup = () => void;
 
-type PlaylistPageSetup = () => Cleanup | undefined;
+type PlaylistPageSetup = () => Promise<Cleanup | undefined>;
 
 export function onPlaylistPageEnter(setup: PlaylistPageSetup): Unsubscribe {
   let cleanup: Cleanup | undefined;
@@ -29,7 +29,7 @@ export function onPlaylistPageEnter(setup: PlaylistPageSetup): Unsubscribe {
     }
   };
 
-  const handleNavigateFinish = (event: CustomEvent<unknown>) => {
+  const handleNavigateFinish = async (event: CustomEvent<unknown>) => {
     runCleanup();
 
     const parseResult = v.safeParse(NavigateFinishDetailSchema, event.detail);
@@ -38,7 +38,7 @@ export function onPlaylistPageEnter(setup: PlaylistPageSetup): Unsubscribe {
     }
 
     try {
-      cleanup = setup();
+      cleanup = await setup();
     } catch (error) {
       console.error("Failed to set up:", error);
     }

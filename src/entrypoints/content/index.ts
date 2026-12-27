@@ -1,4 +1,4 @@
-import { defineContentScript } from "#imports";
+import { defineContentScript, injectScript } from "#imports";
 import { onPlaylistPageEnter } from "./event";
 
 export default defineContentScript({
@@ -7,8 +7,12 @@ export default defineContentScript({
   allFrames: false,
 
   main(ctx) {
-    const unsubscribe = onPlaylistPageEnter(() => {
-      console.log("Hello Playlist!");
+    const unsubscribe = onPlaylistPageEnter(async () => {
+      const { script } = await injectScript("/injected.js");
+
+      return () => {
+        script.dispatchEvent(new Event("exit"));
+      };
     });
 
     ctx.onInvalidated(unsubscribe);
